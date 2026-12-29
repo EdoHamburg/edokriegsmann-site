@@ -1,0 +1,90 @@
+/* edokriegsmann.de – persönliche Seite. Ohne externe Schriften, Skripte, Cookies. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #141517);
+  --bg-alt: light-dark(#f3f4f6, #1b1d20);
+  --ink: light-dark(#16181b, #eceef1);
+  --muted: light-dark(#565b62, #a8adb5);
+  --line: light-dark(#d9dce0, #34383d);
+  --accent: light-dark(#1f4a7a, #8fb4e3);
+  --max: 1080px;
+  --rand: clamp(20px, 4vw, 32px);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.6 var(--font); overflow-wrap: break-word; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-inline: var(--rand); }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); letter-spacing: -.022em; }
+h3 { font-size: 1.2rem; line-height: 1.3; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 10px; z-index: 5; background: var(--ink); color: var(--bg); padding: 10px 16px; }
+.skip:focus { left: 12px; }
+
+/* Kopf */
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; padding-block: 18px; }
+.brand { color: var(--ink); font-weight: 700; text-decoration: none; padding-block: 6px; }
+header.top nav { display: flex; gap: 24px; }
+header.top nav a { color: var(--muted); font-size: .9375rem; text-decoration: none; padding-block: 6px; }
+header.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Vorstellung */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px 72px; align-items: center; padding-block: clamp(28px, 5vw, 64px) clamp(56px, 7vw, 96px); }
+.hero h1 { font-size: clamp(2.6rem, 1.8rem + 2.6vw, 3.75rem); line-height: 1.02; letter-spacing: -.034em; margin-bottom: .4em; }
+.lead { font-size: clamp(1.125rem, 1rem + .5vw, 1.3rem); line-height: 1.55; max-width: 34rem; }
+.btn { display: inline-block; margin-top: 14px; padding: 12px 20px; border-radius: 4px; background: var(--ink); color: var(--bg); font-weight: 650; text-decoration: none; }
+.btn:hover { background: var(--accent); }
+.portrait { margin: 0; justify-self: end; width: 100%; max-width: 330px; }
+.portrait img { width: 100%; aspect-ratio: 43 / 54; object-fit: cover; object-position: top; }
+
+/* Abschnitte */
+.section { padding-block: clamp(56px, 7vw, 96px); }
+.section.alt { background: var(--bg-alt); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px 64px; align-items: start; }
+.intro { color: var(--muted); max-width: 34rem; margin: .8em 0 0; }
+
+/* Unternehmen */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 40px; }
+.card { padding-block: 22px 26px; border-top: 1px solid var(--line); }
+.card h3 { font-size: 1.4rem; letter-spacing: -.01em; }
+.card p { margin: .4em 0 0; }
+.card .rolle { margin: 0; color: var(--muted); font-size: .9375rem; }
+
+/* Werdegang */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 6rem 1fr; gap: 4px 24px; padding-block: 18px; border-top: 1px solid var(--line); }
+.timeline li:first-child { border-top: 0; padding-top: 4px; }
+.when { color: var(--muted); font-variant-numeric: tabular-nums; line-height: 1.56; }
+.timeline p { margin: .2em 0 0; color: var(--muted); }
+
+/* Kontakt */
+.contact { color-scheme: dark; background: #1c1f23; color: var(--ink); }
+.contact-list { margin: 4px 0 0; }
+.contact-list dt { color: var(--muted); font-size: .9375rem; }
+.contact-list dd { margin: 0 0 20px; font-size: 1.25rem; font-weight: 600; }
+.contact-list dd:last-child { margin-bottom: 0; }
+.contact-list a { color: var(--ink); }
+
+@media (max-width: 800px) {
+  .hero-grid, .split, .cards { grid-template-columns: 1fr; }
+  .portrait { justify-self: start; max-width: 240px; }
+}
+
+/* Fuß */
+footer { padding-block: 26px 32px; color: var(--muted); font-size: .9375rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 28px; }
+footer a { display: inline-block; margin-right: 20px; padding-block: 4px; color: var(--muted); }
+
+/* Rechtstexte und Fehlerseite */
+.legal { padding-block: 32px 72px; }
+.legal > * { max-width: 44rem; }
+.legal h1 { font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem); letter-spacing: -.02em; hyphens: auto; margin-bottom: .6em; }
+.legal h2 { font-size: 1.2rem; letter-spacing: 0; margin: 2em 0 .4em; }
+
+@media print { header.top nav, .btn { display: none; } .contact { background: none; color: #000; } }
